@@ -1,7 +1,7 @@
 # 🧠 Neuron ASD (v1.0.0)
 
 [![Open In Colab](https://img.shields.io/badge/%E2%98%81%EF%B8%8F_Launch_1--Click_Explorer-Google_Colab-F9AB00?style=for-the-badge)](https://colab.research.google.com/github/arianadelg/neuron-asd-tool/blob/main/Neuron_ASD_Explorer.ipynb)
-[![Streamlit App](https://img.shields.io/badge/%E2%9A%A1_Graphical_Web_App-Streamlit_Python-FF4B4B?style=for-the-badge)](https://github.com/arianadelg/neuron-asd-tool#1-streamlit-python-web-app-graphical-interface-without-code-cells)
+[![Streamlit App](https://img.shields.io/badge/%E2%9A%A1_Launch_Live_Web_App-Streamlit_Cloud-FF4B4B?style=for-the-badge)](https://neuron-asd-tool.streamlit.app/)
 [![Zenodo](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22900134-1F4E79?style=for-the-badge)](https://doi.org/10.5281/zenodo.22900134)
 
 **Open-source platform for hypothesis-generating, *in silico* exploration of receptor agonist/inhibitor and neuromodulator modulations relative to an empirical typically-developing (TD) resting-state EEG reference in autism.**
@@ -16,17 +16,17 @@ Neuron ASD v1.0 ships in **two complementary Python interfaces** backed by the *
 
 | Edition | How to Launch | Best For |
 | :--- | :--- | :--- |
-| **1. Streamlit Python Web App** *(pure graphical GUI, local PC or Streamlit Cloud)* | Double-click **`Launch_Neuron_ASD_Streamlit.bat`** (Windows) or run `python -m streamlit run streamlit_app.py` | Clean 3-tab browser dashboard without viewing code cells: instant exploration of all **213 harmonized spectra**, **Figure 3 cross-cohort TD switching**, **1-click live MNE+FOOOF demo** on bundled real ORDA/TD EEGs, drag-and-drop raw EEG upload, CSV export, and **Manual Receptor + `ComboNet` AI Lab**. |
+| **1. Streamlit Python Web App** *(pure graphical GUI, live in browser or local PC)* | **[Open Live Web App (`neuron-asd-tool.streamlit.app`)](https://neuron-asd-tool.streamlit.app/)**, or locally double-click **`Launch_Neuron_ASD_Streamlit.bat`** (Windows) / `python -m streamlit run streamlit_app.py` | Clean 3-tab browser dashboard without viewing code cells: instant exploration of all **213 harmonized spectra**, **Figure 3 cross-cohort TD switching**, **1-click live MNE+FOOOF demo** on bundled real ORDA/TD EEGs, drag-and-drop raw EEG upload, CSV export, and **Manual Receptor + `ComboNet` AI Lab**. |
 | **2. Google Colaboratory Notebook** *(zero local installation)* | **[Open `Neuron_ASD_Explorer.ipynb` in Colab](https://colab.research.google.com/github/arianadelg/neuron-asd-tool/blob/main/Neuron_ASD_Explorer.ipynb)** | One-click cloud execution (`Runtime → Run all`) with zero local setup: pre-loads all 4 harmonized cohorts, runs live MNE+FOOOF on the 8 bundled real continuous EEGs, or uploads custom `.set+.fdt`/`.edf`/`.bdf`/`.zip` cohorts. |
 
 ### 1. Streamlit Python Web App (Graphical Interface Without Code Cells)
-- **Windows one-click:** Double-click `Launch_Neuron_ASD_Streamlit.bat` (auto-installs dependencies if missing and opens `http://localhost:8501`).
+- **Instant 1-click live web app (zero installation):** **[https://neuron-asd-tool.streamlit.app/](https://neuron-asd-tool.streamlit.app/)**
+- **Windows local one-click:** Double-click `Launch_Neuron_ASD_Streamlit.bat` (auto-installs dependencies if missing and opens `http://localhost:8501`).
 - **macOS / Linux / PowerShell:**
   ```bash
   pip install -r requirements.txt
   python -m streamlit run streamlit_app.py
   ```
-- **Free Cloud Deployment:** Connect this GitHub repository to [Streamlit Community Cloud](https://share.streamlit.io/) selecting `streamlit_app.py` as the main file.
 
 ---
 

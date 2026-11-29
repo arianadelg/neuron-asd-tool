@@ -13,13 +13,14 @@ Before evaluating custom empirical recordings, verify the operational bounds est
 ---
 
 ## 1. Option A — Streamlit Python Web App (Graphical Dashboard Without Code Cells)
-1. **Windows 1-click launch:** Double-click **`Launch_Neuron_ASD_Streamlit.bat`** (automatically installs missing packages from `requirements.txt` and opens `http://localhost:8501`).
-2. **macOS / Linux / terminal launch:**
+1. **Zero-install live web app (any browser):** Open **`https://neuron-asd-tool.streamlit.app/`**.
+2. **Windows local 1-click launch:** Double-click **`Launch_Neuron_ASD_Streamlit.bat`** (automatically installs missing packages from `requirements.txt` and opens `http://localhost:8501`).
+3. **macOS / Linux / terminal launch:**
    ```bash
    pip install -r requirements.txt
    python -m streamlit run streamlit_app.py
    ```
-3. **Interactive tabs (same 401-point response grid `< 0.05 s` + pure-NumPy `ComboNet` AI):**
+4. **Interactive tabs (same 401-point response grid `< 0.05 s` + pure-NumPy `ComboNet` AI):**
    - **Sidebar:** Choose **Sheffield/ORDA Adults (28+28)**, **SFARI `ds006780` Children (61+40)**, **1-Click Real Raw-EEG MNE Demo** (live MNE + FOOOF on bundled untouched `ASD1–3.set/.fdt` & healthy `.edf` files in `examples/real_eeg_samples/`), or **Upload Custom Raw EEG Files** (companion-safe `.set+.fdt`, `.edf`, `.bdf`, `.vhdr`, `.fif`, `.zip`). In Adult modes, toggle the **Adult TD Reference Pool** (`Same-Cohort ORDA TD` vs `Dortmund Vital TD` vs `Oslo SRM TD` vs `Pooled TD`) to inspect Figure 3 cross-cohort sensitivity live.
    - **Tab 1 — Ranked Hypotheses & Per-Band Feasibility:** Displays Margin A uncertainty, TD-centred putative E/I position, top-5 single modulations, optimal multi-target combination (`ComboNet` AI gated at `3.0 dB`), 5-band comparison plots, and per-band reachability (`typical`, `reachable`, `unreachable`).
    - **Tab 2 — Full Cohort Summary:** Computes Tables 1 & 2 across the entire active cohort with one-click CSV export.
