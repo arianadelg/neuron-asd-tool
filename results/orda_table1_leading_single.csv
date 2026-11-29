@@ -1,0 +1,29 @@
+Subject,Leading single modulation,Gain (dB),Confidence
+ASD1,5HT2A Agonist,0.30,1.00
+ASD2,Serotonin Increase,3.05,1.00
+ASD3,No effective single modulation,—,—
+ASD4,5HT2A Inhibitor,0.31,1.00
+ASD5,5HT2A Agonist,0.27,1.00
+ASD6,5HT2A Agonist,0.15,0.99
+ASD7,No effective single modulation,—,—
+ASD8,Serotonin Increase,2.15,0.86
+ASD9,No effective single modulation,—,—
+ASD10,5HT2A Agonist,0.38,1.00
+ASD11,Serotonin Increase,2.73,1.00
+ASD12,alpha7_nAChR Agonist,1.44,0.98
+ASD13,NMDA (NR2B) Agonist,0.38,0.79
+ASD14,GABA_B Agonist,0.21,0.62
+ASD15,NMDA (NR2B) Agonist,0.38,0.76
+ASD16,Serotonin Increase,1.45,0.79
+ASD17,5HT2A Agonist,0.18,0.98
+ASD18,alpha7_nAChR Agonist,0.75,0.71
+ASD19,Dopamine Increase,0.16,0.70
+ASD20,D2_dopamine Agonist,0.45,0.71
+ASD21,NMDA (NR2B) Inhibitor,0.46,0.82
+ASD22,NMDA (NR2B) Agonist,0.62,0.87
+ASD23,5HT2A Inhibitor,0.26,1.00
+ASD24,GABA_A Agonist,0.62,0.54
+ASD25,D2_dopamine Agonist,0.52,0.72
+ASD26,NMDA (NR2B) Agonist,0.16,0.61
+ASD27,Serotonin Increase,0.92,1.00
+ASD28,NMDA (NR2B) Agonist,0.30,0.70

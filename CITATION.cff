@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: "Neuron ASD: an open platform for hypothesis-generating, in-silico exploration of receptor agonist/inhibitor modulations relative to a typically-developing EEG reference in autism"
+message: "If you use Neuron ASD or its reproduction scripts in your research, please cite this software archive and the accompanying Neuroinformatics manuscript."
+type: software
+version: "1.0.0"
+date-released: "2026-11-27"
+license: MIT
+repository-code: "https://github.com/arianadelg/neuron-asd-tool"
+doi: "10.5281/zenodo.22900134"
+url: "https://doi.org/10.5281/zenodo.22900134"
+authors:
+  - family-names: "Alvarado"
+    given-names: "Ysaías J."
+    affiliation: "Instituto Venezolano de Investigaciones Científicas (IVIC), Centro de Biomedicina Molecular Dr. Humberto Fernández Morán"
+  - family-names: "Cardozo-Urdaneta"
+    given-names: "Arlene"
+    affiliation: "Instituto Venezolano de Investigaciones Científicas (IVIC), Centro de Biomedicina Molecular Dr. Humberto Fernández Morán"
+  - family-names: "Lossada"
+    given-names: "Carla"
+    affiliation: "Instituto Venezolano de Investigaciones Científicas (IVIC), Centro de Biomedicina Molecular Dr. Humberto Fernández Morán"
+  - family-names: "Quintero"
+    given-names: "Máximo"
+    affiliation: "Servicio Autónomo Hospital Universitario de Maracaibo / Universidad del Zulia"
+  - family-names: "Delgado"
+    given-names: "Ariana"
+    email: "arianadelg@gmail.com"
+    affiliation: "Instituto Venezolano de Investigaciones Científicas (IVIC), Centro de Biomedicina Molecular Dr. Humberto Fernández Morán"
+  - family-names: "González-Paz"
+    given-names: "Lenin"
+    email: "lgonzalezpaz@gmail.com"
+    affiliation: "Instituto Venezolano de Investigaciones Científicas (IVIC), Centro de Biomedicina Molecular Dr. Humberto Fernández Morán"
+keywords:
+  - Autism Spectrum Disorder
+  - putative excitation/inhibition axis
+  - EEG aperiodic exponent
+  - neural-mass model
+  - receptor neuromodulation
+  - in silico hypothesis generation
