@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://img.shields.io/badge/%E2%98%81%EF%B8%8F_Launch_1--Click_Explorer-Google_Colab-F9AB00?style=for-the-badge)](https://colab.research.google.com/github/arianadelg/neuron-asd-tool/blob/main/Neuron_ASD_Explorer.ipynb)
 [![Streamlit App](https://img.shields.io/badge/%E2%9A%A1_Launch_Live_Web_App-Streamlit_Cloud-FF4B4B?style=for-the-badge)](https://neuron-asd-tool.streamlit.app/)
-[![Zenodo](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22900134-1F4E79?style=for-the-badge)](https://doi.org/10.5281/zenodo.22900134)
+[![Zenodo](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24666957-1F4E79?style=for-the-badge)](https://doi.org/10.5281/zenodo.24666957)
 
 **Open-source platform for hypothesis-generating, *in silico* exploration of receptor agonist/inhibitor and neuromodulator modulations relative to an empirical typically-developing (TD) resting-state EEG reference in autism.**
 
@@ -38,7 +38,7 @@ Neuron ASD v1.0 ships in **two complementary Python interfaces** backed by the *
   - **Oslo SRM Healthy Adult TD Reference** (`28 TD`; Rygvold et al., 2021; OpenNeuro `ds003775`)
   - **SFARI Multi-Paradigm Pediatric Cohort** (`61 ASD + 40 TD`, ages 8–14 y; Molholm, Vanneau & Foxe, 2025; OpenNeuro `ds006780`)
 - **Bundled untouched continuous raw EEG test pack (`examples/real_eeg_samples/`):** Includes 6 real Sheffield/ORDA EEGLAB recordings (`ASD1–ASD3.set/.fdt`, `TD1–TD3.set/.fdt`), `Dortmund_TD_sub001.edf`, and `SRM_TD_sub001.edf` (each file `≤ 30 MB`) for immediate 1-click MNE signal-processing verification.
-- **Complete raw continuous EEG evaluation archives (`ASD.zip`, `TD_ORDA.zip`, `TD_DORTMUND.zip`, `TD_SRM.zip`):** Archived in full on **Zenodo (`https://doi.org/10.5281/zenodo.22900134`)** and **GitHub Releases (`v1.0.0`)**.
+- **Complete raw continuous EEG evaluation archives (`ASD.zip`, `TD_ORDA.zip`, `TD_DORTMUND.zip`, `TD_SRM.zip`):** Archived in full on **Zenodo (`https://doi.org/10.5281/zenodo.24666957`)** and **GitHub Releases (`v1.0.0`)**.
 
 ---
 
@@ -71,4 +71,4 @@ neuron-asd-tool/
 
 ## 📖 Citation & License
 
-MIT License (software); empirical EEG samples carry their respective open-data licenses (CC-BY-4.0 ORDA; CC0 OpenNeuro). Archived openly on Zenodo (`https://doi.org/10.5281/zenodo.22900134`).
+MIT License (software); empirical EEG samples carry their respective open-data licenses (CC-BY-4.0 ORDA; CC0 OpenNeuro). Archived openly on Zenodo (`https://doi.org/10.5281/zenodo.24666957`).
