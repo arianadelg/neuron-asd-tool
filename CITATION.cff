@@ -3,11 +3,9 @@ title: "Neuron ASD: an open platform for hypothesis-generating, in-silico explor
 message: "If you use Neuron ASD or its reproduction scripts in your research, please cite this software archive and the accompanying Neuroinformatics manuscript."
 type: software
 version: "1.0.0"
-date-released: "2026-11-27"
 license: MIT
 repository-code: "https://github.com/arianadelg/neuron-asd-tool"
-doi: "10.5281/zenodo.22900134"
-url: "https://doi.org/10.5281/zenodo.22900134"
+url: "https://neuron-asd-tool.streamlit.app/"
 authors:
   - family-names: "Alvarado"
     given-names: "Ysaías J."
