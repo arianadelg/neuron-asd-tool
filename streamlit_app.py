@@ -136,26 +136,47 @@ def extract_bundled_real_raw_samples(notch_hz: float = 50.0):
     return asd_out, td_raw_out
 
 
-def _ingest_uploaded_group(uploaded_files, sub_dir: Path, label: str, notch_hz: float):
-    """Save all uploaded files (preserving companion .fdt/.eeg/.vmrk filenames) and extract .zip first."""
-    sub_dir.mkdir(parents=True, exist_ok=True)
-    for uf in uploaded_files:
-        fp = sub_dir / uf.name
-        fp.write_bytes(uf.getbuffer())
-        if fp.suffix.lower() == ".zip":
-            with zipfile.ZipFile(fp, "r") as zf:
-                zf.extractall(sub_dir)
-    primary_files = NA._gather_files(str(sub_dir))
+@st.cache_data(show_spinner="Extracting harmonized 11-ch spectra + 6-window Margin A via MNE + FOOOF (cached in memory)...")
+def _extract_uploaded_payload(payload: tuple, label: str, notch_hz: float):
+    """Save uploaded raw EEG or pre-saved TD .json files and cache extracted features in memory across queries."""
     extracted = []
-    for p in sorted(primary_files):
-        raw = NA._load_raw(p)
-        sig, _ = NA._roi_signal(raw, NA.HARMONIZED_ROI_11, notch_hz=float(notch_hz))
-        if sig is not None and len(sig) >= int(2 * N.FS):
-            b, e, r2, sd = NA._features_and_sd(sig[:int(120 * N.FS)], n_windows=6)
-            extracted.append({
-                "name": Path(p).stem, "group": label, "bands": b.tolist(), "exp": float(e), "r2": float(r2), "sd": float(sd),
-            })
+    with tempfile.TemporaryDirectory() as tmpd:
+        sub_dir = Path(tmpd) / label.lower()
+        sub_dir.mkdir(parents=True, exist_ok=True)
+        for fname, raw_bytes in payload:
+            fp = sub_dir / fname
+            fp.write_bytes(raw_bytes)
+            if fp.suffix.lower() == ".json":
+                obj = json.loads(raw_bytes.decode("utf-8"))
+                rows = obj.get(label.lower(), obj.get("td", obj if isinstance(obj, list) else []))
+                for r in rows:
+                    if isinstance(r, dict) and "bands" in r and "exp" in r:
+                        extracted.append({
+                            "name": str(r.get("name", fp.stem)),
+                            "group": label,
+                            "bands": list(r["bands"]),
+                            "exp": float(r["exp"]),
+                            "r2": float(r.get("r2", 1.0)),
+                            "sd": float(r.get("sd", 0.08)),
+                        })
+            elif fp.suffix.lower() == ".zip":
+                with zipfile.ZipFile(fp, "r") as zf:
+                    zf.extractall(sub_dir)
+        primary_files = NA._gather_files(str(sub_dir))
+        for p in sorted(primary_files):
+            raw = NA._load_raw(p)
+            sig, _ = NA._roi_signal(raw, NA.HARMONIZED_ROI_11, notch_hz=float(notch_hz))
+            if sig is not None and len(sig) >= int(2 * N.FS):
+                b, e, r2, sd = NA._features_and_sd(sig[:int(120 * N.FS)], n_windows=6)
+                extracted.append({
+                    "name": Path(p).stem, "group": label, "bands": b.tolist(), "exp": float(e), "r2": float(r2), "sd": float(sd),
+                })
     return extracted
+
+
+def _ingest_uploaded_group(uploaded_files, label: str, notch_hz: float):
+    payload = tuple(sorted((uf.name, uf.getvalue()) for uf in uploaded_files))
+    return _extract_uploaded_payload(payload, label, float(notch_hz))
 
 
 def fmt_mod(s: str) -> str:
@@ -263,20 +284,32 @@ elif mode.startswith("1-Click"):
     )
 else:
     st.info(
-        "Upload ASD and same-cohort TD raw EEG files (`.set` + `.fdt` together, `.edf`, `.bdf`, `.vhdr`, `.fif`, or `.zip`; "
-        "≥ 120 s eyes-closed recommended). Companion `.fdt` files are matched automatically."
+        "Upload ASD and same-cohort TD raw EEG files (`.set` + `.fdt` together, `.edf`, `.bdf`, `.vhdr`, `.fif`, `.zip`, or exported TD `.json`; "
+        "≥ 120 s eyes-closed and ≥ 20 same-cohort TD recordings recommended). Both the 401-point simulator response grid and your uploaded TD "
+        "reference pool are cached in memory across subjects and cohorts (Manuscript §2.11)."
     )
     c1, c2 = st.columns(2)
     up_asd = c1.file_uploader("ASD EEG recordings (select both .set & .fdt, or .edf/.zip)", accept_multiple_files=True, key="asd_up")
-    up_td = c2.file_uploader("Same-cohort TD EEG recordings (≥ 20 recommended, or leave empty to use ORDA TD)", accept_multiple_files=True, key="td_up")
+    up_td = c2.file_uploader("Same-cohort TD EEG recordings (≥ 20 recommended, or reuse cached TD pool)", accept_multiple_files=True, key="td_up")
+    if up_td:
+        st.session_state["saved_custom_td"] = _ingest_uploaded_group(up_td, "TD", float(notch_hz))
     if up_asd:
-        with tempfile.TemporaryDirectory() as tmpd:
-            active_asd = _ingest_uploaded_group(up_asd, Path(tmpd) / "asd", "ASD", float(notch_hz))
-            if up_td:
-                active_td = _ingest_uploaded_group(up_td, Path(tmpd) / "td", "TD", float(notch_hz))
-            else:
-                active_td = ORDA_DATA["td"]
-                st.warning("No TD files uploaded — defaulting to Sheffield/ORDA TD pool (N=28) for quick testing.")
+        active_asd = _ingest_uploaded_group(up_asd, "ASD", float(notch_hz))
+        if up_td:
+            active_td = st.session_state["saved_custom_td"]
+        elif st.session_state.get("saved_custom_td"):
+            active_td = st.session_state["saved_custom_td"]
+            st.success(f"Reusing your {len(active_td)}-recording custom TD reference kept in memory (no recomputation).")
+        else:
+            active_td = ORDA_DATA["td"]
+            st.warning("No TD files uploaded yet — defaulting to Sheffield/ORDA TD pool (N=28) for quick testing.")
+    if st.session_state.get("saved_custom_td"):
+        c2.download_button(
+            f"⬇ Save Custom TD Reference Pool (N={len(st.session_state['saved_custom_td'])}) as .json",
+            json.dumps({"td": st.session_state["saved_custom_td"]}, indent=2).encode("utf-8"),
+            file_name="custom_td_reference_11ch.json",
+            mime="application/json",
+        )
 
 if cross_warn:
     st.warning(
